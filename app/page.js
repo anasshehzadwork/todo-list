@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { CheckCircle, Circle, Pencil, Trash2 } from "lucide-react"; // icons
+import { CheckCircle, Circle, Pencil, Trash2 } from "lucide-react";
 
 export default function Home() {
   const [title, setTitle] = useState("");
@@ -24,7 +24,6 @@ export default function Home() {
   // Handle Add or Edit
   const handleSubmit = (e) => {
     e.preventDefault();
-
     if (!title.trim()) return;
 
     if (editId !== null) {
@@ -70,15 +69,21 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-6">
-      <h1 className="text-white text-4xl md:text-6xl font-extrabold text-center drop-shadow-lg mb-8">
-        Anas Todo List
-      </h1>
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500">
+      {/* Header */}
+      <header className="py-8 text-center text-white">
+        <h1 className="text-4xl md:text-6xl font-extrabold drop-shadow-lg">
+          Anas Todo List
+        </h1>
+        <p className="mt-2 text-lg opacity-90">
+          Stay organized, stay productive 🚀
+        </p>
+      </header>
 
       {/* Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-white shadow-xl rounded-2xl p-6 flex flex-col md:flex-row gap-4 max-w-3xl mx-auto"
+        className="bg-white/80 backdrop-blur-md shadow-xl rounded-2xl p-6 flex flex-col md:flex-row gap-4 max-w-4xl mx-auto w-full"
       >
         <input
           type="text"
@@ -100,17 +105,24 @@ export default function Home() {
       </form>
 
       {/* Task List */}
-      <div className="mt-8 max-w-3xl mx-auto">
+      <main className="flex-grow mt-10 max-w-4xl mx-auto px-4 w-full">
         {tasks.length === 0 ? (
-          <h2 className="text-white text-center text-2xl font-semibold">
-            No tasks available 🚀
-          </h2>
+          <div className="text-center text-white mt-12">
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/4076/4076507.png"
+              alt="No tasks"
+              className="w-40 mx-auto opacity-90"
+            />
+            <h2 className="text-2xl font-semibold mt-4">
+              No tasks yet — add your first one!
+            </h2>
+          </div>
         ) : (
           <ul className="space-y-4">
             {tasks.map((t) => (
               <li
                 key={t.id}
-                className="flex justify-between items-center bg-white p-5 rounded-xl shadow-lg hover:shadow-2xl transition"
+                className="flex justify-between items-center bg-white/90 backdrop-blur-md p-5 rounded-xl shadow-lg hover:shadow-2xl transition"
               >
                 <div
                   className={`flex-1 cursor-pointer ${
@@ -132,13 +144,13 @@ export default function Home() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => handleEdit(t.id)}
-                    className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-lg"
+                    className="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded-lg transition"
                   >
                     <Pencil size={18} />
                   </button>
                   <button
                     onClick={() => handleDelete(t.id)}
-                    className="bg-red-600 hover:bg-red-700 text-white p-2 rounded-lg"
+                    className="bg-red-600 hover:bg-red-700 text-white p-2 rounded-lg transition"
                   >
                     <Trash2 size={18} />
                   </button>
@@ -147,7 +159,24 @@ export default function Home() {
             ))}
           </ul>
         )}
-      </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-black/50 text-white py-4 mt-10 text-center">
+        <p>
+          Built with ❤️ by <span className="font-semibold">Anas</span>
+        </p>
+        <p className="text-sm opacity-75">
+          <a
+            href="https://github.com/anasshehzadwork/todo-list"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-indigo-300"
+          >
+            View on GitHub
+          </a>
+        </p>
+      </footer>
     </div>
   );
 }
